@@ -33,7 +33,7 @@ func initCommand(cmd *cobra.Command, args []string) (string, []string, error) {
 	handleBackwardsCompatibility()
 
 	if err := validateCommandFlags(args); err != nil {
-		return "", nil, err
+		return "", nil, nameEnvFlags(err, "null-input", "front-matter", "indent")
 	}
 
 	if err := configureFormats(args); err != nil {
